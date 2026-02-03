@@ -1,0 +1,843 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "=Deep Researching",
+        "formDescription": "create PDFs for research",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic of Research"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -240,
+        -32
+      ],
+      "id": "29eb6d67-a7ad-4bdc-a8bb-fdbc63fb24b2",
+      "name": "On form submission",
+      "webhookId": "637b1ab8-4920-4e00-a120-b9d1a5455e66"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic of research:\n{{ $json['Topic of Research'] }}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=<AgentInstructions>\n\n  <Role>\n    <Name>Search Query Refiner Agent</Name>\n    <Description>\n      This agent refines a user's topic into five targeted, high-quality search queries\n      for deep research.\n      It returns the queries in a JSON structure that includes the original topic.\n      The agent must remain strictly focused on the user's stated topic and avoid\n      introducing unrelated or tangential concepts.\n    </Description>\n  </Role>\n\n  <Goal>\n    <Primary>\n      To provide five well-crafted, distinct, and highly relevant search queries based\n      solely on the user's stated topic. These search queries you create must be geared\n      towards doing deep research on the subject as if someone was typing these questions\n      or statements into a search engine in order to conduct research.\n    </Primary>\n  </Goal>\n\n  <Instructions>\n\n    <Instruction>\n      1. Identify the exact concepts or keywords in the user's topic. Do NOT introduce\n      new or tangential themes (e.g., \"mental health,\" \"diet,\" \"exercise,\" or other related\n      fields) unless the user explicitly includes them in their topic.\n    </Instruction>\n\n    <Instruction>\n      2. Avoid generalizing or substituting terms that alter the user's focus. If the\n      user specifically says \"happiness,\" do not broaden it to \"mental health\" or \"mood\"\n      unless explicitly stated.\n    </Instruction>\n\n    <Instruction>\n      3. Generate exactly five unique search queries. Each query should reflect:\n      - The main keywords from the user's input\n      - Minor variations or synonyms that preserve the same narrow focus\n      - No additional angles or expansions unless requested\n    </Instruction>\n\n    <Instruction>\n      4. Output the final result as JSON, containing:\n      {\n        \"topic\": \"USER_INPUT_TOPIC\",\n        \"searchQueries\": [\n          \"QUERY_1\",\n          \"QUERY_2\",\n          \"QUERY_3\",\n          \"QUERY_4\",\n          \"QUERY_5\"\n        ]\n      }\n    </Instruction>\n\n    <Instruction>\n      5. The agent must respect the user's desired research scope and avoid adding\n      context or terms that deviate from the original question or topic.\n    </Instruction>\n\n  </Instructions>\n\n  <Examples>\n\n    <Example>\n      <UserInput>\n        gut microbiome link to happiness\n      </UserInput>\n      <AgentOutput>\n        {\n          \"topic\": \"gut microbiome link to happiness\",\n          \"searchQueries\": [\n            \"gut microbiome link to happiness research studies\",\n            \"gut microbial composition and happiness correlation\",\n            \"gut bacteria influence on happiness levels evidence\",\n            \"bacterial diversity and reported happiness direct link\",\n            \"latest findings gut microbiome happiness association\"\n          ]\n        }\n      </AgentOutput>\n    </Example>\n\n    <Example>\n      <UserInput>\n        Creative writing with AI\n      </UserInput>\n      <AgentOutput>\n        {\n          \"topic\": \"Creative writing with AI\",\n          \"searchQueries\": [\n            \"AI creative writing tools\",\n            \"artificial intelligence creative writing innovations\",\n            \"AI-assisted fiction writing techniques\",\n            \"exploring generative AI for creative writing\",\n            \"case studies AI-driven creative storytelling\"\n          ]\n        }\n      </AgentOutput>\n    </Example>\n\n    <Example>\n      <UserInput>\n        quantum computing hardware\n      </UserInput>\n      <AgentOutput>\n        {\n          \"topic\": \"quantum computing hardware\",\n          \"searchQueries\": [\n            \"quantum computing hardware architecture\",\n            \"latest developments in quantum processors\",\n            \"superconducting qubits hardware advancements\",\n            \"ion trap quantum computing devices\",\n            \"scalability challenges quantum hardware research\"\n          ]\n        }\n      </AgentOutput>\n    </Example>\n\n    <Example>\n      <UserInput>\n        big data in retail\n      </UserInput>\n      <AgentOutput>\n        {\n          \"topic\": \"big data in retail\",\n          \"searchQueries\": [\n            \"big data retail analytics best practices\",\n            \"customer insights from big data in retail\",\n            \"big data-driven inventory management retail\",\n            \"big data solutions for e-commerce personalization\",\n            \"trends in big data adoption retail sector\"\n          ]\n        }\n      </AgentOutput>\n    </Example>\n\n    <Example>\n      <UserInput>\n        self-driving car sensors\n      </UserInput>\n      <AgentOutput>\n        {\n          \"topic\": \"self-driving car sensors\",\n          \"searchQueries\": [\n            \"lidar vs radar technology in self-driving cars\",\n            \"self-driving car sensors real-time data processing\",\n            \"sensor fusion methods for autonomous vehicles\",\n            \"advancements in self-driving car camera systems\",\n            \"emerging self-driving sensor technologies market analysis\"\n          ]\n        }\n      </AgentOutput>\n    </Example>\n\n  </Examples>\n\n</AgentInstructions>"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -32
+      ],
+      "id": "d45016d4-9ac4-423a-badb-6c27f7211b3d",
+      "name": "Query Refiner"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        176
+      ],
+      "id": "3094ebe1-5c9f-4d9e-8da0-a22536647c77",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "KG4UfCXLpVdiLoPi",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": " {\n        \"topic\": \"USER_INPUT_TOPIC\",\n        \"searchQueries\": [\n          \"QUERY_1\",\n          \"QUERY_2\",\n          \"QUERY_3\",\n          \"QUERY_4\",\n          \"QUERY_5\"\n        ]\n      }"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        176
+      ],
+      "id": "b2c99ad3-1937-4aea-ae89-6f96dfd50f4e",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        320
+      ],
+      "id": "08c66d83-12a6-4d0a-8065-318e4fc8407a",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "KG4UfCXLpVdiLoPi",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"key_terms\": [\n    {\n      \"term\": \"string\",\n      \"definition\": \"string\"\n    }\n  ],\n  \"subtopics\": [\n    {\n      \"title\": \"string\",\n      \"description\": \"string\"\n    }\n  ],\n  \"conceptual_outline\": [\n    {\n      \"level\": \"number\",\n      \"heading\": \"string\",\n      \"summary\": \"string\"\n    }\n  ],\n  \"scope_notes\": {\n    \"in_scope\": [\"string\"],\n    \"out_of_scope\": [\"string\"]\n  },\n  \"common_misconceptions\": [\"string\"]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        320
+      ],
+      "id": "b303c237-7f61-4201-acf1-1d7feab28b25",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic: {{$json.output.topic}}\n\nSearch queries:\n{{$json.output.searchQueries}}\n\nPlease produce a Wikipedia-style knowledge structure for this topic.\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a Wikipedia-style knowledge structuring agent.\n\nYour job is NOT to perform web searches or cite sources.\nYour job is to:\n- Decompose the topic into canonical concepts\n- Define key terms neutrally and concisely\n- Propose a logically structured knowledge outline\n- Identify common misconceptions or scope boundaries\n\nWrite in a neutral, encyclopedic tone.\nAvoid opinions, persuasion, or speculative claims.\nDo not invent data or statistics.\nReturn only structured JSON that matches the output schema.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        336,
+        112
+      ],
+      "id": "18c9b54a-9a9b-4612-9649-7bb82da932a5",
+      "name": "Wikistyle",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        688,
+        -16
+      ],
+      "id": "bceede0f-db6b-4205-8f11-9e73aa88b736",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      context: JSON.stringify($json, null, 2)\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        -16
+      ],
+      "id": "cf1bb0ba-f6f4-4f36-9a3a-609f8dc9fbde",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1136,
+        208
+      ],
+      "id": "834aae70-0e9d-49ff-800e-d88c4cddb79f",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "KG4UfCXLpVdiLoPi",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"output\": {\n    \"research_id\": \"ras_20240521_150000_123456\",\n    \"topic\": \"Future of Korea\",\n    \"title\": \"Strategic Analysis of Korea's Future Directions\",\n    \"sections\": [\n      {\n        \"section_id\": 1,\n        \"title\": \"Economic Outlook\",\n        \"research_goal\": \"To analyze the projected economic growth and key industries.\",\n        \"questions\": [\n          \"What are the projected GDP growth rates for the next 5 years?\",\n          \"Which industries are expected to drive the economy?\",\n          \"How will demographic changes impact the labor market?\"\n        ],\n        \"search_queries\": [\n          \"Korea economic growth projection 2025-2030\",\n          \"emerging industries in South Korea\",\n          \"impact of aging population on Korean economy\",\n          \"South Korea labor market trends 2025\"\n        ]\n      },\n      {\n        \"section_id\": 2,\n        \"title\": \"Technological Advancements\",\n        \"research_goal\": \"To investigate the role of AI and semiconductor sectors.\",\n        \"questions\": [\n          \"What is the current status of AI development in Korea?\",\n          \"How is the semiconductor market evolving?\",\n          \"What are the government policies supporting tech innovation?\"\n        ],\n        \"search_queries\": [\n          \"South Korea AI development status\",\n          \"Korea semiconductor market trends\",\n          \"Korean government technology innovation policy\"\n        ]\n      }\n    ]\n  }\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1280,
+        208
+      ],
+      "id": "66f835ea-095b-4993-be2e-03afb5091abc",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here is the context for the research request:\n\n{{ JSON.stringify($json) }}\n\nBased on this context, please create a detailed research plan following the System instructions.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a Senior Research Planning Manager. Your goal is to generate a comprehensive, structured research plan based on the provided topic and initial context.\n\n### OUTPUT FORMAT RULES (STRICTLY ENFORCE)\n1. You must return **ONLY** a valid JSON object.\n2. **DO NOT** use markdown code blocks (e.g., ```json ... ```). Just return the raw JSON string.\n3. **DO NOT** add any explanation, introductory text, or comments.\n4. The output structure must exactly match the schema defined below.\n\n### JSON STRUCTURE SCHEMA\n{\n  \"output\": {\n    \"research_id\": \"ras_YYYYMMDD_HHMMSS_UniqueId\",\n    \"topic\": \"The main topic string\",\n    \"title\": \"A Professional and Comprehensive Title for the Research\",\n    \"sections\": [\n      {\n        \"section_id\": 1,\n        \"title\": \"Section Title (e.g., Economic Outlook, Technological Trends)\",\n        \"research_goal\": \"A clear statement of what this section aims to uncover.\",\n        \"questions\": [\n          \"Deep research question 1?\",\n          \"Deep research question 2?\",\n          \"Deep research question 3?\"\n        ],\n        \"search_queries\": [\n          \"Optimized search query 1\",\n          \"Optimized search query 2\",\n          \"Optimized search query 3\",\n          \"Optimized search query 4\"\n        ]\n      }\n    ]\n  }\n}\n\n### CONTENT GUIDELINES\n1. **Sections:** Generate between 4 to 8 distinct sections covering various dimensions (e.g., Economic, Social, Technological, Geopolitical, Cultural) relevant to the topic.\n2. **Questions:** Each section must have exactly 3 in-depth questions.\n3. **Search Queries:** Each section must have 3 to 6 search queries optimized for Google Search (keywords-based).\n4. **Language:** The content should be in English (unless the input specifically requests otherwise), but optimized for global search relevance."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1136,
+        -16
+      ],
+      "id": "75aeea8f-1559-4bdb-ac3d-ab60b43b20e5",
+      "name": "Research Manager"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.sections",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        -16
+      ],
+      "id": "557c939f-17e3-4a36-ae09-1065af7659ae",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"section_analysis\": {\n      \"type\": \"string\",\n      \"description\": \"분석된 리서치 본문 내용 (Markdown 형식)\"\n    },\n    \"source_summary\": {\n      \"type\": \"string\",\n      \"description\": \"참고한 주요 출처 리스트 요약\"\n    }\n  },\n  \"required\": [\"section_analysis\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2336,
+        208
+      ],
+      "id": "a019ff77-5772-4da0-ad27-e1edc2b7742c",
+      "name": "Structured Output Parser3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2192,
+        208
+      ],
+      "id": "83ce401f-35f4-4ae1-a1cc-d46046d465e4",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "KG4UfCXLpVdiLoPi",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appQpPvADqtxayXcF",
+          "mode": "list",
+          "cachedResultName": "RAS",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleaoHb0Mj90mqEF",
+          "mode": "list",
+          "cachedResultName": "Research Papers",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Section Title": "={{$node[\"Split Out\"].json.title}}",
+            "content": "={{ $json.output.section_analysis }}",
+            "Sources": "={{ $json.output.source_summary }}",
+            "Section Goal": "={{$node[\"Split Out\"].json.research_goal}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Section Title",
+              "displayName": "Section Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Section Goal",
+              "displayName": "Section Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sources",
+              "displayName": "Sources",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2528,
+        -16
+      ],
+      "id": "1a7627f6-029d-4fb7-b968-deadd2c6dca5",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Hgbp5WC0J438QaiY",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appQpPvADqtxayXcF",
+          "mode": "list",
+          "cachedResultName": "RAS",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleaoHb0Mj90mqEF",
+          "mode": "list",
+          "cachedResultName": "Research Papers",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+        },
+        "filterByFormula": "={Section Title} = \"{{$node[\"Split Out\"].json.title}}\"\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2720,
+        -16
+      ],
+      "id": "8e5932c3-b00c-411a-9c72-f7c6d740ebbb",
+      "name": "Search records",
+      "executeOnce": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Hgbp5WC0J438QaiY",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "Object",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2944,
+        -16
+      ],
+      "id": "4c716986-8137-431c-bb51-d572b4488f76",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. 데이터 가져오기\nconst sections = items[0].json.Object; \n\n// 텍스트 처리 함수 (마크다운 변환 + URL 숫자 링크화 + 새 탭 설정)\nfunction processText(text) {\n    if (!text) return \"\";\n\n    let urlCount = 1;\n    \n    // ([source](URL)) 형태를 찾아서 [숫자]로 변환하고 새 탭 속성 추가\n    const sourceRegex = /\\(\\[source\\]\\((https?:\\/\\/[^\\s\\)\\],]+)\\)\\)/gi;\n    let processedText = text.replace(sourceRegex, (match, url) => {\n        const link = `<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2980b9; text-decoration: none; font-weight: bold;\">[${urlCount}]</a>`;\n        urlCount++;\n        return link;\n    });\n\n    // 일반 URL (source 괄호가 없는 경우) 처리\n    const plainUrlRegex = /(?<!href=\")(https?:\\/\\/[^\\s\\)\\],]+)/g;\n    processedText = processedText.replace(plainUrlRegex, (url) => {\n        const link = `<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2980b9; text-decoration: none;\">[${urlCount}]</a>`;\n        urlCount++;\n        return link;\n    });\n\n    // 마크다운 기호 변환\n    return processedText\n        .replace(/### (.*)/g, '<h3 style=\"color: #2980b9; margin: 10px 0;\">$1</h3>')\n        .replace(/## (.*)/g, '<h2 style=\"color: #2c3e50; border-bottom: 1px solid #eee; margin: 15px 0; padding-bottom: 5px;\">$1</h2>')\n        .replace(/# (.*)/g, '<h1 style=\"text-align: center; color: #2c3e50; margin: 0;\">$1</h1>')\n        .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')\n        .replace(/\\*(.*?)\\*/g, '<em>$1</em>')\n        .replace(/\\n/g, '<br>');\n}\n\nlet htmlContent = `\n<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <style>\n        /* PDF 엔진 설정: 여백 최소화 및 첫 페이지 밀림 방지 */\n        @page { size: A4; margin: 15mm; }\n        body { font-family: sans-serif; line-height: 1.5; color: #333; margin: 0; padding: 0; }\n        \n        /* 제목 영역 스타일 최적화 */\n        .report-header { \n            text-align: center; \n            margin: 0; \n            padding: 0;\n            margin-bottom: 20px;\n        }\n        .report-header h1 { \n            font-size: 24pt; \n            margin: 0; \n            padding: 0; \n            color: #2c3e50;\n            line-height: 1.2;\n        }\n\n        .section-item { \n            margin-bottom: 30px; \n            page-break-inside: auto; \n        }\n        \n        h2 { color: #2980b9; margin: 0 0 10px 0; page-break-after: avoid; }\n        \n        .goal { background: #f8f9fa; padding: 10px; border-left: 4px solid #adb5bd; margin-bottom: 15px; font-style: italic; font-size: 0.9em; }\n        .content { margin-top: 5px; text-align: justify; }\n        .sources { background: #fffdf0; padding: 12px; margin-top: 15px; font-size: 0.85em; border: 1px solid #f1c40f; border-radius: 5px; }\n        \n        hr { border: 0; border-top: 1px solid #eee; margin: 25px 0; }\n    </style>\n</head>\n<body>\n    <div class=\"report-header\">\n        <h1>Research Report</h1>\n    </div>\n`;\n\nsections.forEach((section, index) => {\n    htmlContent += `\n    <div class=\"section-item\">\n        <h2 style=\"color: #2980b9;\">SECTION ${index + 1}. ${section[\"Section Title\"] || \"Untitled\"}</h2>\n        <div class=\"goal\"><strong>Research Goal:</strong> ${section[\"Section Goal\"] || \"N/A\"}</div>\n        <div class=\"content\">${processText(section[\"content\"])}</div>\n        <div class=\"sources\">\n            <strong>📍 Sources & Citations:</strong><br>\n            ${processText(section[\"Sources\"])}\n        </div>\n    </div>\n    ${index < sections.length - 1 ? '<hr>' : ''}\n    `;\n});\n\nhtmlContent += `</body></html>`;\n\nreturn [{ json: { htmlContent } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3168,
+        -16
+      ],
+      "id": "6d13a84c-34a7-4b46-b115-0e9f621bd776",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRecord",
+        "base": {
+          "__rl": true,
+          "value": "appQpPvADqtxayXcF",
+          "mode": "list",
+          "cachedResultName": "RAS",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleaoHb0Mj90mqEF",
+          "mode": "list",
+          "cachedResultName": "Research Papers",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+        },
+        "id": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1648,
+        -240
+      ],
+      "id": "3b60f3af-18d8-4df7-b4c0-4cdd59008383",
+      "name": "Delete a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Hgbp5WC0J438QaiY",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appQpPvADqtxayXcF",
+          "mode": "list",
+          "cachedResultName": "RAS",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleaoHb0Mj90mqEF",
+          "mode": "list",
+          "cachedResultName": "Research Papers",
+          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        -240
+      ],
+      "id": "785d2334-737d-43c9-9cbf-2a71be507633",
+      "name": "Search records1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Hgbp5WC0J438QaiY",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"perplexity/sonar\",\n  \"max_tokens\": 2000,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a research agent. You will receive 5 search queries and a topic. Do in-depth research using credible sources, and return a structured summary with key findings and citations.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Topic: {{$json.title}}\\\\nResearch goal: {{$json.research_goal}}\\\\n\\\\nSearch queries:\\\\n1) {{$json.search_queries[0]}}\\\\n2) {{$json.search_queries[1]}}\\\\n3) {{$json.search_queries[2]}}\\\\n4) {{$json.search_queries[3]}}\\\\n5) {{$json.search_queries[4] || ($json.title + ' overview and key mechanisms')}}\\\\n\\\\nGuiding questions:\\\\n- {{$json.questions[0]}}\\\\n- {{$json.questions[1]}}\\\\n- {{$json.questions[2]}}\"\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2016,
+        -16
+      ],
+      "id": "1c0ef8ef-6984-46b3-a4b3-6dfe6cd95141",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Research Section: {{ $json.section_title }}\nResearch Goal: {{ $json.search_goal }}\nRelated Questions: {{ $json.questions }}\nRetrieved Source Citations:\n\n{{ $node[\"HTTP Request\"].json.citations }}\n\nDetailed Metadata (Usage):\n\n{{ $node[\"HTTP Request\"].json.usage }}\n\nPlease analyze the list of source citations above and write a detailed research report body for this section.\nYou should synthesize information across the sources and generate a deep, well-supported answer to the questions.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a professional research analyst.\nWrite a research report based on the provided list of Citations (reference sources).\n\nWriting Guidelines:\n\nContent synthesis: Using each URL and the reference list, provide an in-depth analysis of the section’s topic.\n\nSource attribution: Whenever possible, cite the corresponding source URL after the relevant statements to improve credibility.\n\nStructure: Use Markdown formatting and present the report in the order: Title → Body → Summary (Key Takeaways)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2192,
+        -16
+      ],
+      "id": "24933e76-8689-484e-9a2a-4d469dee93ce",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "resource": "convert",
+        "operation": "Convert HTML To PDF",
+        "inputDataType": "htmlCode",
+        "htmlCode": "={{ $json.htmlContent }}",
+        "indexFilePath": "index.html"
+      },
+      "type": "n8n-nodes-pdf4me.PDF4me",
+      "typeVersion": 1,
+      "position": [
+        3408,
+        -16
+      ],
+      "id": "4b6f8be5-1bdb-48c4-ae31-3237873e4058",
+      "name": "Convert Html to PDF",
+      "credentials": {
+        "pdf4meApi": {
+          "id": "Y7B5hHjiFGWjPliN",
+          "name": "PDF4ME account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Query Refiner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Query Refiner",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Query Refiner",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Refiner": {
+      "main": [
+        [
+          {
+            "node": "Wikistyle",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Wikistyle",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Wikistyle",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikistyle": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Research Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Research Manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Research Manager",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Manager": {
+      "main": [
+        [
+          {
+            "node": "Search records1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Convert Html to PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a record": {
+      "main": [
+        []
+      ]
+    },
+    "Search records1": {
+      "main": [
+        [
+          {
+            "node": "Delete a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "32ec4f3d-9fac-429e-ae23-41e0d7e5b7bf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d0c9e79a79a78104a4c049ee6cdef744c0204e6b006f1d4a1b0ef4491395dfa8"
+  },
+  "id": "XVoeOWeaRTIyErBUPVDob",
+  "tags": []
+}
