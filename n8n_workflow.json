@@ -1,5 +1,5 @@
 {
-  "name": "My workflow 2",
+  "name": "Research Agent",
   "nodes": [
     {
       "parameters": {
@@ -16,13 +16,10 @@
       },
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.5,
-      "position": [
-        -240,
-        -32
-      ],
+      "position": [-240, -32],
       "id": "29eb6d67-a7ad-4bdc-a8bb-fdbc63fb24b2",
       "name": "On form submission",
-      "webhookId": "637b1ab8-4920-4e00-a120-b9d1a5455e66"
+      "webhookId": "YOUR_WEBHOOK_ID"
     },
     {
       "parameters": {
@@ -35,10 +32,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        -48,
-        -32
-      ],
+      "position": [-48, -32],
       "id": "d45016d4-9ac4-423a-badb-6c27f7211b3d",
       "name": "Query Refiner"
     },
@@ -55,15 +49,12 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
-      "position": [
-        -48,
-        176
-      ],
+      "position": [-48, 176],
       "id": "3094ebe1-5c9f-4d9e-8da0-a22536647c77",
       "name": "OpenAI Chat Model",
       "credentials": {
         "openAiApi": {
-          "id": "KG4UfCXLpVdiLoPi",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "OpenAi account"
         }
       }
@@ -74,10 +65,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
-      "position": [
-        96,
-        176
-      ],
+      "position": [96, 176],
       "id": "b2c99ad3-1937-4aea-ae89-6f96dfd50f4e",
       "name": "Structured Output Parser1"
     },
@@ -94,15 +82,12 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
-      "position": [
-        336,
-        320
-      ],
+      "position": [336, 320],
       "id": "08c66d83-12a6-4d0a-8065-318e4fc8407a",
       "name": "OpenAI Chat Model1",
       "credentials": {
         "openAiApi": {
-          "id": "KG4UfCXLpVdiLoPi",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "OpenAi account"
         }
       }
@@ -113,10 +98,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
-      "position": [
-        480,
-        320
-      ],
+      "position": [480, 320],
       "id": "b303c237-7f61-4201-acf1-1d7feab28b25",
       "name": "Structured Output Parser"
     },
@@ -131,10 +113,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        336,
-        112
-      ],
+      "position": [336, 112],
       "id": "18c9b54a-9a9b-4612-9649-7bb82da932a5",
       "name": "Wikistyle",
       "alwaysOutputData": false
@@ -143,10 +122,7 @@
       "parameters": {},
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
-      "position": [
-        688,
-        -16
-      ],
+      "position": [688, -16],
       "id": "bceede0f-db6b-4205-8f11-9e73aa88b736",
       "name": "Merge"
     },
@@ -156,10 +132,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        912,
-        -16
-      ],
+      "position": [912, -16],
       "id": "cf1bb0ba-f6f4-4f36-9a3a-609f8dc9fbde",
       "name": "Code in JavaScript"
     },
@@ -176,15 +149,12 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
-      "position": [
-        1136,
-        208
-      ],
+      "position": [1136, 208],
       "id": "834aae70-0e9d-49ff-800e-d88c4cddb79f",
       "name": "OpenAI Chat Model2",
       "credentials": {
         "openAiApi": {
-          "id": "KG4UfCXLpVdiLoPi",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "OpenAi account"
         }
       }
@@ -196,10 +166,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
-      "position": [
-        1280,
-        208
-      ],
+      "position": [1280, 208],
       "id": "66f835ea-095b-4993-be2e-03afb5091abc",
       "name": "Structured Output Parser2"
     },
@@ -214,10 +181,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        1136,
-        -16
-      ],
+      "position": [1136, -16],
       "id": "75aeea8f-1559-4bdb-ac3d-ab60b43b20e5",
       "name": "Research Manager"
     },
@@ -228,24 +192,18 @@
       },
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
-      "position": [
-        1824,
-        -16
-      ],
+      "position": [1824, -16],
       "id": "557c939f-17e3-4a36-ae09-1065af7659ae",
       "name": "Split Out"
     },
     {
       "parameters": {
         "schemaType": "manual",
-        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"section_analysis\": {\n      \"type\": \"string\",\n      \"description\": \"분석된 리서치 본문 내용 (Markdown 형식)\"\n    },\n    \"source_summary\": {\n      \"type\": \"string\",\n      \"description\": \"참고한 주요 출처 리스트 요약\"\n    }\n  },\n  \"required\": [\"section_analysis\"]\n}"
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"section_analysis\": {\n      \"type\": \"string\",\n      \"description\": \"Analyzed research body content (Markdown format)\"\n    },\n    \"source_summary\": {\n      \"type\": \"string\",\n      \"description\": \"Summary of main reference sources\"\n    }\n  },\n  \"required\": [\"section_analysis\"]\n}"
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
-      "position": [
-        2336,
-        208
-      ],
+      "position": [2336, 208],
       "id": "a019ff77-5772-4da0-ad27-e1edc2b7742c",
       "name": "Structured Output Parser3"
     },
@@ -262,15 +220,12 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
-      "position": [
-        2192,
-        208
-      ],
+      "position": [2192, 208],
       "id": "83ce401f-35f4-4ae1-a1cc-d46046d465e4",
       "name": "OpenAI Chat Model3",
       "credentials": {
         "openAiApi": {
-          "id": "KG4UfCXLpVdiLoPi",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "OpenAi account"
         }
       }
@@ -280,17 +235,17 @@
         "operation": "create",
         "base": {
           "__rl": true,
-          "value": "appQpPvADqtxayXcF",
+          "value": "YOUR_AIRTABLE_BASE_ID",
           "mode": "list",
           "cachedResultName": "RAS",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID"
         },
         "table": {
           "__rl": true,
-          "value": "tbleaoHb0Mj90mqEF",
+          "value": "YOUR_AIRTABLE_TABLE_ID",
           "mode": "list",
           "cachedResultName": "Research Papers",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID/YOUR_AIRTABLE_TABLE_ID"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -354,15 +309,12 @@
       },
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
-      "position": [
-        2528,
-        -16
-      ],
+      "position": [2528, -16],
       "id": "1a7627f6-029d-4fb7-b968-deadd2c6dca5",
       "name": "Create a record",
       "credentials": {
         "airtableTokenApi": {
-          "id": "Hgbp5WC0J438QaiY",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Airtable Personal Access Token account"
         }
       }
@@ -372,33 +324,30 @@
         "operation": "search",
         "base": {
           "__rl": true,
-          "value": "appQpPvADqtxayXcF",
+          "value": "YOUR_AIRTABLE_BASE_ID",
           "mode": "list",
           "cachedResultName": "RAS",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID"
         },
         "table": {
           "__rl": true,
-          "value": "tbleaoHb0Mj90mqEF",
+          "value": "YOUR_AIRTABLE_TABLE_ID",
           "mode": "list",
           "cachedResultName": "Research Papers",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID/YOUR_AIRTABLE_TABLE_ID"
         },
         "filterByFormula": "={Section Title} = \"{{$node[\"Split Out\"].json.title}}\"\n",
         "options": {}
       },
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
-      "position": [
-        2720,
-        -16
-      ],
+      "position": [2720, -16],
       "id": "8e5932c3-b00c-411a-9c72-f7c6d740ebbb",
       "name": "Search records",
       "executeOnce": false,
       "credentials": {
         "airtableTokenApi": {
-          "id": "Hgbp5WC0J438QaiY",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Airtable Personal Access Token account"
         }
       }
@@ -411,23 +360,17 @@
       },
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
-      "position": [
-        2944,
-        -16
-      ],
+      "position": [2944, -16],
       "id": "4c716986-8137-431c-bb51-d572b4488f76",
       "name": "Aggregate"
     },
     {
       "parameters": {
-        "jsCode": "// 1. 데이터 가져오기\nconst sections = items[0].json.Object; \n\n// 텍스트 처리 함수 (마크다운 변환 + URL 숫자 링크화 + 새 탭 설정)\nfunction processText(text) {\n    if (!text) return \"\";\n\n    let urlCount = 1;\n    \n    // ([source](URL)) 형태를 찾아서 [숫자]로 변환하고 새 탭 속성 추가\n    const sourceRegex = /\\(\\[source\\]\\((https?:\\/\\/[^\\s\\)\\],]+)\\)\\)/gi;\n    let processedText = text.replace(sourceRegex, (match, url) => {\n        const link = `<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2980b9; text-decoration: none; font-weight: bold;\">[${urlCount}]</a>`;\n        urlCount++;\n        return link;\n    });\n\n    // 일반 URL (source 괄호가 없는 경우) 처리\n    const plainUrlRegex = /(?<!href=\")(https?:\\/\\/[^\\s\\)\\],]+)/g;\n    processedText = processedText.replace(plainUrlRegex, (url) => {\n        const link = `<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2980b9; text-decoration: none;\">[${urlCount}]</a>`;\n        urlCount++;\n        return link;\n    });\n\n    // 마크다운 기호 변환\n    return processedText\n        .replace(/### (.*)/g, '<h3 style=\"color: #2980b9; margin: 10px 0;\">$1</h3>')\n        .replace(/## (.*)/g, '<h2 style=\"color: #2c3e50; border-bottom: 1px solid #eee; margin: 15px 0; padding-bottom: 5px;\">$1</h2>')\n        .replace(/# (.*)/g, '<h1 style=\"text-align: center; color: #2c3e50; margin: 0;\">$1</h1>')\n        .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')\n        .replace(/\\*(.*?)\\*/g, '<em>$1</em>')\n        .replace(/\\n/g, '<br>');\n}\n\nlet htmlContent = `\n<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <style>\n        /* PDF 엔진 설정: 여백 최소화 및 첫 페이지 밀림 방지 */\n        @page { size: A4; margin: 15mm; }\n        body { font-family: sans-serif; line-height: 1.5; color: #333; margin: 0; padding: 0; }\n        \n        /* 제목 영역 스타일 최적화 */\n        .report-header { \n            text-align: center; \n            margin: 0; \n            padding: 0;\n            margin-bottom: 20px;\n        }\n        .report-header h1 { \n            font-size: 24pt; \n            margin: 0; \n            padding: 0; \n            color: #2c3e50;\n            line-height: 1.2;\n        }\n\n        .section-item { \n            margin-bottom: 30px; \n            page-break-inside: auto; \n        }\n        \n        h2 { color: #2980b9; margin: 0 0 10px 0; page-break-after: avoid; }\n        \n        .goal { background: #f8f9fa; padding: 10px; border-left: 4px solid #adb5bd; margin-bottom: 15px; font-style: italic; font-size: 0.9em; }\n        .content { margin-top: 5px; text-align: justify; }\n        .sources { background: #fffdf0; padding: 12px; margin-top: 15px; font-size: 0.85em; border: 1px solid #f1c40f; border-radius: 5px; }\n        \n        hr { border: 0; border-top: 1px solid #eee; margin: 25px 0; }\n    </style>\n</head>\n<body>\n    <div class=\"report-header\">\n        <h1>Research Report</h1>\n    </div>\n`;\n\nsections.forEach((section, index) => {\n    htmlContent += `\n    <div class=\"section-item\">\n        <h2 style=\"color: #2980b9;\">SECTION ${index + 1}. ${section[\"Section Title\"] || \"Untitled\"}</h2>\n        <div class=\"goal\"><strong>Research Goal:</strong> ${section[\"Section Goal\"] || \"N/A\"}</div>\n        <div class=\"content\">${processText(section[\"content\"])}</div>\n        <div class=\"sources\">\n            <strong>📍 Sources & Citations:</strong><br>\n            ${processText(section[\"Sources\"])}\n        </div>\n    </div>\n    ${index < sections.length - 1 ? '<hr>' : ''}\n    `;\n});\n\nhtmlContent += `</body></html>`;\n\nreturn [{ json: { htmlContent } }];"
+        "jsCode": "// 1. Get data\nconst sections = items[0].json.Object; \n\n// Text processing function (Markdown conversion + URL numbering + new tab setting)\nfunction processText(text) {\n    if (!text) return \"\";\n\n    let urlCount = 1;\n    \n    // Find ([source](URL)) pattern and convert to [number] with new tab attribute\n    const sourceRegex = /\\(\\[source\\]\\((https?:\\/\\/[^\\s\\)\\],]+)\\)\\)/gi;\n    let processedText = text.replace(sourceRegex, (match, url) => {\n        const link = `<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2980b9; text-decoration: none; font-weight: bold;\">[${urlCount}]</a>`;\n        urlCount++;\n        return link;\n    });\n\n    // Handle plain URLs (without source brackets)\n    const plainUrlRegex = /(?<!href=\")(https?:\\/\\/[^\\s\\)\\],]+)/g;\n    processedText = processedText.replace(plainUrlRegex, (url) => {\n        const link = `<a href=\"${url}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #2980b9; text-decoration: none;\">[${urlCount}]</a>`;\n        urlCount++;\n        return link;\n    });\n\n    // Convert markdown symbols\n    return processedText\n        .replace(/### (.*)/g, '<h3 style=\"color: #2980b9; margin: 10px 0;\">$1</h3>')\n        .replace(/## (.*)/g, '<h2 style=\"color: #2c3e50; border-bottom: 1px solid #eee; margin: 15px 0; padding-bottom: 5px;\">$1</h2>')\n        .replace(/# (.*)/g, '<h1 style=\"text-align: center; color: #2c3e50; margin: 0;\">$1</h1>')\n        .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')\n        .replace(/\\*(.*?)\\*/g, '<em>$1</em>')\n        .replace(/\\n/g, '<br>');\n}\n\nlet htmlContent = `\n<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <style>\n        /* PDF engine settings: minimize margins and prevent first page shift */\n        @page { size: A4; margin: 15mm; }\n        body { font-family: sans-serif; line-height: 1.5; color: #333; margin: 0; padding: 0; }\n        \n        /* Title area style optimization */\n        .report-header { \n            text-align: center; \n            margin: 0; \n            padding: 0;\n            margin-bottom: 20px;\n        }\n        .report-header h1 { \n            font-size: 24pt; \n            margin: 0; \n            padding: 0; \n            color: #2c3e50;\n            line-height: 1.2;\n        }\n\n        .section-item { \n            margin-bottom: 30px; \n            page-break-inside: auto; \n        }\n        \n        h2 { color: #2980b9; margin: 0 0 10px 0; page-break-after: avoid; }\n        \n        .goal { background: #f8f9fa; padding: 10px; border-left: 4px solid #adb5bd; margin-bottom: 15px; font-style: italic; font-size: 0.9em; }\n        .content { margin-top: 5px; text-align: justify; }\n        .sources { background: #fffdf0; padding: 12px; margin-top: 15px; font-size: 0.85em; border: 1px solid #f1c40f; border-radius: 5px; }\n        \n        hr { border: 0; border-top: 1px solid #eee; margin: 25px 0; }\n    </style>\n</head>\n<body>\n    <div class=\"report-header\">\n        <h1>Research Report</h1>\n    </div>\n`;\n\nsections.forEach((section, index) => {\n    htmlContent += `\n    <div class=\"section-item\">\n        <h2 style=\"color: #2980b9;\">SECTION ${index + 1}. ${section[\"Section Title\"] || \"Untitled\"}</h2>\n        <div class=\"goal\"><strong>Research Goal:</strong> ${section[\"Section Goal\"] || \"N/A\"}</div>\n        <div class=\"content\">${processText(section[\"content\"])}</div>\n        <div class=\"sources\">\n            <strong>📍 Sources & Citations:</strong><br>\n            ${processText(section[\"Sources\"])}\n        </div>\n    </div>\n    ${index < sections.length - 1 ? '<hr>' : ''}\n    `;\n});\n\nhtmlContent += `</body></html>`;\n\nreturn [{ json: { htmlContent } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        3168,
-        -16
-      ],
+      "position": [3168, -16],
       "id": "6d13a84c-34a7-4b46-b115-0e9f621bd776",
       "name": "Code in JavaScript1"
     },
@@ -436,31 +379,28 @@
         "operation": "deleteRecord",
         "base": {
           "__rl": true,
-          "value": "appQpPvADqtxayXcF",
+          "value": "YOUR_AIRTABLE_BASE_ID",
           "mode": "list",
           "cachedResultName": "RAS",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID"
         },
         "table": {
           "__rl": true,
-          "value": "tbleaoHb0Mj90mqEF",
+          "value": "YOUR_AIRTABLE_TABLE_ID",
           "mode": "list",
           "cachedResultName": "Research Papers",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID/YOUR_AIRTABLE_TABLE_ID"
         },
         "id": "={{ $json.id }}"
       },
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
-      "position": [
-        1648,
-        -240
-      ],
+      "position": [1648, -240],
       "id": "3b60f3af-18d8-4df7-b4c0-4cdd59008383",
       "name": "Delete a record",
       "credentials": {
         "airtableTokenApi": {
-          "id": "Hgbp5WC0J438QaiY",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Airtable Personal Access Token account"
         }
       }
@@ -470,31 +410,28 @@
         "operation": "search",
         "base": {
           "__rl": true,
-          "value": "appQpPvADqtxayXcF",
+          "value": "YOUR_AIRTABLE_BASE_ID",
           "mode": "list",
           "cachedResultName": "RAS",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID"
         },
         "table": {
           "__rl": true,
-          "value": "tbleaoHb0Mj90mqEF",
+          "value": "YOUR_AIRTABLE_TABLE_ID",
           "mode": "list",
           "cachedResultName": "Research Papers",
-          "cachedResultUrl": "https://airtable.com/appQpPvADqtxayXcF/tbleaoHb0Mj90mqEF"
+          "cachedResultUrl": "https://airtable.com/YOUR_AIRTABLE_BASE_ID/YOUR_AIRTABLE_TABLE_ID"
         },
         "options": {}
       },
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
-      "position": [
-        1440,
-        -240
-      ],
+      "position": [1440, -240],
       "id": "785d2334-737d-43c9-9cbf-2a71be507633",
       "name": "Search records1",
       "credentials": {
         "airtableTokenApi": {
-          "id": "Hgbp5WC0J438QaiY",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Airtable Personal Access Token account"
         }
       }
@@ -508,7 +445,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer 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"
+              "value": "Bearer YOUR_OPENROUTER_API_KEY"
             }
           ]
         },
@@ -519,10 +456,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
-      "position": [
-        2016,
-        -16
-      ],
+      "position": [2016, -16],
       "id": "1c0ef8ef-6984-46b3-a4b3-6dfe6cd95141",
       "name": "HTTP Request"
     },
@@ -532,15 +466,12 @@
         "text": "=Research Section: {{ $json.section_title }}\nResearch Goal: {{ $json.search_goal }}\nRelated Questions: {{ $json.questions }}\nRetrieved Source Citations:\n\n{{ $node[\"HTTP Request\"].json.citations }}\n\nDetailed Metadata (Usage):\n\n{{ $node[\"HTTP Request\"].json.usage }}\n\nPlease analyze the list of source citations above and write a detailed research report body for this section.\nYou should synthesize information across the sources and generate a deep, well-supported answer to the questions.",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are a professional research analyst.\nWrite a research report based on the provided list of Citations (reference sources).\n\nWriting Guidelines:\n\nContent synthesis: Using each URL and the reference list, provide an in-depth analysis of the section’s topic.\n\nSource attribution: Whenever possible, cite the corresponding source URL after the relevant statements to improve credibility.\n\nStructure: Use Markdown formatting and present the report in the order: Title → Body → Summary (Key Takeaways)."
+          "systemMessage": "You are a professional research analyst.\nWrite a research report based on the provided list of Citations (reference sources).\n\nWriting Guidelines:\n\nContent synthesis: Using each URL and the reference list, provide an in-depth analysis of the section's topic.\n\nSource attribution: Whenever possible, cite the corresponding source URL after the relevant statements to improve credibility.\n\nStructure: Use Markdown formatting and present the report in the order: Title → Body → Summary (Key Takeaways)."
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        2192,
-        -16
-      ],
+      "position": [2192, -16],
       "id": "24933e76-8689-484e-9a2a-4d469dee93ce",
       "name": "AI Agent"
     },
@@ -554,15 +485,12 @@
       },
       "type": "n8n-nodes-pdf4me.PDF4me",
       "typeVersion": 1,
-      "position": [
-        3408,
-        -16
-      ],
+      "position": [3408, -16],
       "id": "4b6f8be5-1bdb-48c4-ae31-3237873e4058",
       "name": "Convert Html to PDF",
       "credentials": {
         "pdf4meApi": {
-          "id": "Y7B5hHjiFGWjPliN",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "PDF4ME account"
         }
       }
@@ -833,11 +761,8 @@
     "executionOrder": "v1",
     "availableInMCP": false
   },
-  "versionId": "32ec4f3d-9fac-429e-ae23-41e0d7e5b7bf",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "d0c9e79a79a78104a4c049ee6cdef744c0204e6b006f1d4a1b0ef4491395dfa8"
+    "templateCredsSetupCompleted": true
   },
-  "id": "XVoeOWeaRTIyErBUPVDob",
   "tags": []
 }
